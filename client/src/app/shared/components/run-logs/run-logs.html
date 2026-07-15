@@ -1,0 +1,98 @@
+@if(loading()){
+<div hlmCard class="mt-5 border-primary/20">
+  <div hlmCardContent class="flex items-center justify-center py-12">
+    <div class="text-center space-y-3">
+      <svg lucideLoader class="h-8 w-8 animate-spin text-gray-700 mx-auto"></svg>
+      <p class="text-2xl font-bold text-gray-400">Agent is processing your request ...</p>
+    </div>
+  </div>
+</div>
+}
+@else if(interrupt()){
+<div hlmCard class="mt-5 border-primary/20">
+  <div class="p-6">
+    <div hlmCardHeader class="flex items-center gap-2 text-2xl">
+      <svg lucideCloudAlert class="h-6 w-6 text-yellow-500"></svg>
+      <span class="font-semibold text-gray-700 ml-1 pb-2">Approval Required !</span>
+    </div>
+    <div hlmCardDescription class="text-gray-800 pt-4">{{interrupt()?.prompt}}</div>
+    <div hlmCardContent class="space-y-5 mt-5">
+      <div class="space-y-3">
+        <h4 class="font-semibold text-m text-gray-500 uppercase tracking-wide">Planned Steps</h4>
+        <ol class="space-y-2 pl-6 list-decimal">
+          @for(step of interrupt()?.steps; track step; let i = $index){
+          <li class="text-gray-600 leading-relaxed">{{step}}</li>
+          }
+        </ol>
+        <div class="mt-6 flex gap-3">
+          <button hlmBtn variant="outline" (click)="onApproveBtn()" class="flex-1 cursor-pointer bg-black text-white"
+            size="lg">
+            <svg lucideThumbsUp class="mr-2 h-4 w-4"></svg>
+            Approve & Continue</button>
+          <button hlmBtn variant="outline" (click)="onRejectBtn()" class="flex-1 cursor-pointer" size="lg">
+            <svg lucideThumbsDown class="mr-2 h-4 w-4"></svg>
+            Reject</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+}
+@else if(final()) {
+<div hlmCard class="mt-6 border-primary/20">
+  <div hlmCardHeader>
+    <div>
+      <div hlmCardTitle class="flex items-center gap-2 text-green-700 text-xl mb-5">
+        <svg lucideCheckCircle class="h-5 w-5 text-green-500 mt-1"></svg>
+        Execution Result
+      </div>
+      <div hlmCardContent>
+        @if(final()?.message){
+        <div hlmAlert>
+          <div hlmAlertTitle>Status Message</div>
+          <div hlmAlertDescription>{{final()?.message}}</div>
+        </div>
+        }
+        @if(final()?.steps && final()?.steps?.length){
+        <div class="space-y-3 mt-6">
+          <h4 class="text-2xl text-gray-500 font-bold">
+            Execution Steps
+          </h4>
+          <ol class="space-y-2 pl-6 list-decimal">
+            @for(step of final()?.steps; track step; let i = $index){
+            <li class="text-gray-600 leading-relaxed">{{step}}</li>
+            }
+          </ol>
+        </div>
+        }
+        @if(final()?.results && final()?.results?.length){
+        <div class="space-y-3 mt-6">
+          <h4 class="text-3xl text-gray-500 font-bold">
+            Results
+          </h4>
+          <ul class="space-y-3">
+            @for(result of final()?.results; track result; let i = $index){
+            <li class="bg-accent/30 rounded-lg p-4 border border-border/50">
+              <p class="font-semibold mb-1 text-cyan-400">{{result?.step}}</p>
+              <p class="text-sm">{{result?.note}}</p>
+            </li>
+            }
+          </ul>
+        </div>
+        }
+      </div>
+    </div>
+    <div hlmCardDescription class="text-gray-800 pt-4">{{final()?.message}}</div>
+  </div>
+</div>
+}
+@else{
+<div hlmCard class="mt-6 border-radius">
+  <div hlmCardContent class="flex items-center justify-center py-12">
+    <div class="text-center space-y-2">
+      <svg lucideSparkles class="h-10 w-10 text-slate-500 mx-auto mb-3"></svg>
+      <p class="text-2xl font-bold text-gray-400">No active run, Start the agent above to begin</p>
+    </div>
+  </div>
+</div>
+}

@@ -1,0 +1,18 @@
+<div hlmCard>
+  <header hlmCardHeader>
+    <h3 hlmCardTitle class="flex items-center gap-2 text-cyan-700 text-3xl">
+      <svg lucideSparkles class="h-6 w-6 text-primary"></svg>
+      <span>Task Agent</span>
+    </h3>
+  </header>
+  <div hlmCardContent class="space-y-4">
+    <textArea hlmTextarea placeholder='Example: "Plan a 1-week fitness routine with diet recommendation"'
+      [value]="text()" (input)="text.set($any($event.target).value)" class="resize-none border-border/50"
+      rows="5"></textArea>
+    <div class="flex gap-3">
+      <button hlmBtn variant="outline" (click)="onSubmit()" [disabled]="!!disabled() || text().trim().length===0"
+        class="flex-1 bg-black text-white" size="lg">Run
+        Agent</button>
+    </div>
+  </div>
+</div>

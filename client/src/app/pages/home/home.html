@@ -1,0 +1,12 @@
+<main class="min-h-screen">
+  <div class="max-w-5xl mx-auto space-y-6 py-8">
+    <div class="text-center mb-8 space-y-2">
+      <h1 class="text-4xl font-bold text-cyan-700">LangGraph Task Agent</h1>
+      <p class="text-slate-500 text-lg">
+        AI-Powered task planning and execution with human-in-the-loop
+      </p>
+    </div>
+    <app-agent-form [disabled]="loading()" [onStart]="onAgentStart"></app-agent-form>
+    <app-run-logs [interrupt]="interrupt()" [final]="final()" [threadId]="threadId()" [loading]="loading()" [onApprove]="handleOnApprove" [onReject]="handleOnReject"></app-run-logs>
+  </div>
+</main>
