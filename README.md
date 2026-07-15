@@ -2,7 +2,9 @@
 
 A small Node.js project demonstrating a stateful AI workflow using LangGraph and multiple LLM providers (Gemini and Grok).
 
-The agent generates a high-level plan for a user goal (for example, *"Create a 1-week Node.js interview preparation plan"*), asks for human approval, and then expands each step into detailed execution notes.
+YouTube demo: https://youtu.be/GLx1QLJQVg4
+
+The agent generates a high-level plan for a user goal (for example, _"Create a 1-week Node.js interview preparation plan"_), asks for human approval, and then expands each step into detailed execution notes.
 
 ## Workflow
 
@@ -25,16 +27,16 @@ Approve (interrupt)
 
 ## Features
 
-* Stateful workflow built with LangGraph
-* Input validation before LLM execution
-* LLM-generated task planning
-* Human-in-the-loop approval using `interrupt()`
-* Resumable execution using `threadId`
-* LLM-generated detailed notes for each approved step
-* Conditional graph routing
-* In-memory checkpointing with `MemorySaver`
-* Supports Gemini and Grok models
-* Simple Angular client for interacting with the workflow
+- Stateful workflow built with LangGraph
+- Input validation before LLM execution
+- LLM-generated task planning
+- Human-in-the-loop approval using `interrupt()`
+- Resumable execution using `threadId`
+- LLM-generated detailed notes for each approved step
+- Conditional graph routing
+- In-memory checkpointing with `MemorySaver`
+- Supports Gemini and Grok models
+- Simple Angular client for interacting with the workflow
 
 ## Example
 
@@ -58,18 +60,18 @@ Create a 1-week Node.js interview preparation plan.
 
 For each approved step, the agent generates detailed notes explaining:
 
-* What to study
-* Why it is important
-* How to practice it
-* Recommended topics and exercises
+- What to study
+- Why it is important
+- How to practice it
+- Recommended topics and exercises
 
 ## Tech Stack
 
-* Node.js
-* TypeScript
-* LangGraph
-* Gemini API
-* Grok API
-* Zod
-* MemorySaver
-* Angular (client)
+- Node.js (express)
+- TypeScript
+- LangGraph
+- Gemini API
+- Grok API
+- Zod
+- MemorySaver
+- Angular (client)
